@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programa de Eventos - NAsH Anna Nery</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#002D5E',
+              dark: '#001D3D',
+              light: '#0E3D6F',
+              tactical: '#04101F'
+            },
+            gold: {
+              DEFAULT: '#FFBD26',
+              dark: '#D99B14',
+              light: '#FFE494'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .bottom-sheet {
+      transition: transform 0.25s ease-out;
+    }
+    @keyframes pulse-red {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.01); }
+    }
+    .pulse-indicator {
+      animation: pulse-red 2s infinite ease-in-out;
+    }
+    /* Hide scrollbars while keeping touch swipe mechanics */
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans flex flex-col selection:bg-gold/30 selection:text-navy-dark">
+
+  <!-- HEADER (Clean Light Design with Top Simulated Warning) -->
+  <header class="glass-header sticky top-0 z-40 border-b border-slate-200 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex flex-col gap-2.5">
+      
+      <!-- INSTITUTION AND BRANDING -->
+      <div class="flex items-center gap-3">
+        <div class="bg-navy p-2 rounded-xl flex items-center justify-center shadow-md shadow-navy/10">
+          <svg class="w-6 h-6 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2a3 3 0 0 0-3 3c0 .87.37 1.66.97 2.21L6.72 10.5C5.1 9.4 3.1 9.9 2.1 11.5c-1 1.6-.5 3.6 1.1 4.6 1 .6 2.3.6 3.3 0l3.25 3.25c-.5.6-.75 1.41-.75 2.15a3 3 0 0 0 6 0c0-.74-.25-1.55-.75-2.15l3.25-3.25c1 .6 2.3.6 3.3 0 1.6-1 2.1-3 1.1-4.6-1-1.6-3-2.1-4.6-1.1l-3.25-3.29c.6-.55.97-1.34.97-2.21a3 3 0 0 0-3-3zm0 2a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1zm0 14.5a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-3 0 1.5 1.5 0 0 1 1.5-1.5z"/>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p class="text-[10px] font-bold tracking-widest text-navy uppercase">Marinha do Brasil</p>
+          <h1 class="text-sm font-extrabold tracking-tight text-navy-dark uppercase sm:text-base">Comando do 4° Distrito Naval</h1>
+          <p class="text-[11px] text-slate-500 font-medium">Incorporação NAsH "Anna Nery"</p>
+        </div>
+      </div>
+
+      <!-- EXCEPTIONAL WARNING BANNER (Simulated Event Alert) -->
+      <div class="bg-navy-dark border border-gold/30 rounded-xl px-3 py-2 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-gold animate-pulse"></i>
+          <span class="text-xs font-bold text-gold tracking-wide uppercase">Programa de Eventos Simulado</span>
+        </div>
+        <span class="text-[9px] font-bold bg-navy text-gold-light px-2 py-0.5 rounded border border-gold/20">VISITA</span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MOBILE-OPTIMIZED ACCESS QUICK BAR -->
+  <div class="bg-white border-b border-slate-200 shadow-sm sticky top-[114px] md:top-[118px] z-30">
+    <div class="max-w-3xl mx-auto px-4 py-2 flex gap-2 overflow-x-auto scrollbar-none scroll-smooth">
+      <button onclick="openModal('autoridades')" class="flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-navy transition min-h-[48px]">
+        <i data-lucide="shield" class="w-4 h-4 text-gold-dark"></i> Autoridades
+      </button>
+      <button onclick="openModal('viaturas')" class="flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-navy transition min-h-[48px]">
+        <i data-lucide="car" class="w-4 h-4 text-gold-dark"></i> Viaturas (VTR)
+      </button>
+      <button onclick="openModal('hospedagem')" class="flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-navy transition min-h-[48px]">
+        <i data-lucide="hotel" class="w-4 h-4 text-gold-dark"></i> Hospedagem
+      </button>
+      <button onclick="openModal('uniformes')" class="flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-navy transition min-h-[48px]">
+        <i data-lucide="shirt" class="w-4 h-4 text-gold-dark"></i> Uniformes
+      </button>
+      <button onclick="openModal('contatos')" class="flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-navy transition min-h-[48px]">
+        <i data-lucide="phone-call" class="w-4 h-4 text-gold-dark"></i> Contatos Úteis
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN DISPLAY -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 flex flex-col gap-5">
+
+    <!-- HORIZONTAL DAY TABS -->
+    <nav class="flex bg-slate-200/70 p-1 rounded-2xl gap-1 shadow-inner">
+      <button id="tab-2026-07-26" onclick="switchDay('2026-07-26')" class="flex-1 py-2.5 px-1 rounded-xl font-bold text-xs tracking-wide transition-all duration-200 flex flex-col items-center justify-center min-h-[48px]">
+        <span class="uppercase">Dom, 26 Jul</span>
+      </button>
+      <button id="tab-2026-07-27" onclick="switchDay('2026-07-27')" class="flex-1 py-2.5 px-1 rounded-xl font-bold text-xs tracking-wide transition-all duration-200 flex flex-col items-center justify-center min-h-[48px]">
+        <span class="uppercase">Seg, 27 Jul</span>
+      </button>
+      <button id="tab-2026-07-28" onclick="switchDay('2026-07-28')" class="flex-1 py-2.5 px-1 rounded-xl font-bold text-xs tracking-wide transition-all duration-200 flex flex-col items-center justify-center min-h-[48px]">
+        <span class="uppercase">Ter, 28 Jul</span>
+      </button>
+    </nav>
+
+    <!-- ACTIVE TIMELINE CARD CONTAINER -->
+    <section class="relative bg-white rounded-2xl border border-slate-200 p-4 md:p-6 shadow-sm">
+      
+      <!-- Live Indicator Header Banner -->
+      <div id="live-banner" class="hidden mb-4 bg-red-50 border border-red-200 px-3 py-2 rounded-xl flex items-center justify-between">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-2.5 h-2.5 bg-red-600 rounded-full animate-ping"></span>
+          <span class="font-extrabold tracking-wider uppercase text-red-700">Acompanhamento de Atividade</span>
+        </div>
+        <span id="live-time-display" class="font-mono text-xs font-bold text-red-600"></span>
+      </div>
+
+      <!-- Real Timeline Tree -->
+      <div class="relative pl-6 md:pl-10 border-l-2 border-slate-200 space-y-6" id="timeline-container">
+        <!-- Dynamic content rendered here -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-12 text-slate-400">
+        <i data-lucide="calendar-off" class="w-12 h-12 mx-auto opacity-30 mb-2"></i>
+        <p class="text-sm">Nenhuma atividade registrada para esta data.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- MODAL / BOTTOM SHEET OUTLINE SYSTEM -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-900/40 z-50 flex justify-center items-end md:items-center opacity-0 pointer-events-none transition-opacity duration-300" onclick="closeAllModals()">
+    
+    <!-- BOTTOM SHEET CONTAINER -->
+    <div id="modal-sheet" class="bottom-sheet bg-white w-full md:max-w-xl rounded-t-3xl md:rounded-2xl max-h-[90vh] md:max-h-[80vh] flex flex-col shadow-2xl translate-y-full md:translate-y-0 md:scale-95 transition-all duration-300" onclick="event.stopPropagation()">
+      
+      <!-- Drag handle for mobile -->
+      <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto my-3 md:hidden"></div>
+
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="modal-icon-container" class="text-navy p-2 bg-slate-50 rounded-xl border border-slate-100"></span>
+          <div>
+            <h2 id="modal-title" class="font-extrabold text-slate-800 text-sm tracking-tight uppercase">Visualizar</h2>
+            <p id="modal-subtitle" class="text-[11px] text-slate-500 font-medium"></p>
+          </div>
+        </div>
+        <button onclick="closeAllModals()" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-50 min-h-[48px] min-w-[48px] flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div id="modal-content" class="px-6 py-4 overflow-y-auto flex-1 space-y-4 text-xs text-slate-700">
+        <!-- Dyn content -->
+      </div>
+      
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+        <button onclick="closeAllModals()" class="px-5 py-3 bg-slate-200 hover:bg-slate-300 rounded-xl text-xs font-bold text-slate-700 uppercase tracking-wide transition min-h-[48px] w-full md:w-auto text-center">
+          Fechar Janela
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CORE DATA BLOCK -->
+  <script>
+    // Visita schedules
+    const schedule = {
+      "2026-07-26": {
+        dateLabel: "26 Jul (Dom)",
+        events: [
+          { 
+            id: "01.01", 
+            time: "17:15", 
+            title: "Recepção ao DGMM Alte Esq EDGAR", 
+            desc: "Comitivas no aeroporto para receber comitiva. Participantes: DN-01, DN-01.1, DN-02 e DN-02.1.", 
+            loc: "Aeroporto Internacional de Belém", 
+            uniform: "OP3"
+          },
+          { 
+            id: "01.02", 
+            time: "17:30", 
+            title: "Deslocamento para a residência", 
+            desc: "Deslocamento da delegação. Participantes: Alte Esq Edgar, DN-01, DN-02, DN-01.1 e DN-02.1.", 
+            loc: "Belém, PA", 
+            uniform: "OP3" 
+          }
+        ]
+      },
+      "2026-07-27": {
+        dateLabel: "27 Jul (Seg)",
+        events: [
+          { 
+            id: "02.01", 
+            time: "07:00", 
+            title: "Café da Manhã", 
+            desc: "Café da manhã institucional. Participantes: DN-01, VA(RM1) Lima Filho e DN-02.", 
+            loc: "Residência Funcional do Com4°DN", 
+            uniform: "Esporte Amazônico" 
+          },
+          { 
+            id: "02.02", 
+            time: "08:00", 
+            title: "Deslocamento para BNVC", 
+            desc: "Deslocamento institucional. Participantes: Alte Esq Edgar, DN-01, DN-02, DN-01.1 e DN-02.1.", 
+            loc: "Com4ºDN", 
+            uniform: "OP3" 
+          },
+          { 
+            id: "02.03", 
+            time: "08:15", 
+            title: "Visita ao Dique seco, obras no píer, Navios do GNN e do CHN-4", 
+            desc: "Inspeção tática das instalações e dos meios navais. Participantes: Alte Esq Edgar, DN-01, DN-02, GNN-01, BNVC-01, CHN-04, DN-01.1 e DN-02.1.", 
+            loc: "BNVC (Base Naval de Val-de-Cães)", 
+            uniform: "OP3" 
+          },
+          { 
+            id: "02.04", 
+            time: "12:20", 
+            endTime: "13:40",
+            title: "Almoço Oficial", 
+            desc: "Almoço de recepção e coordenação. Participantes: Alte Esq Edgar, DN-01, DN-02, GNN-01, BNVC-01, CHN-04, DN-01.1 e DN-02.1.", 
+            loc: "Com4°DN (Comando do 4º Distrito Naval)", 
+            uniform: "OP3" 
+          },
+          { 
+            id: "02.05", 
+            time: "14:00", 
+            title: "Visita ao Auditório Portal da Amazônia", 
+            desc: "Briefings operacionais e institucionais. Participantes: Alte Esq Edgar, DN-01, DN-02, CGS, DN-01.1 e DN-02.1.", 
+            loc: "Com4°DN", 
+            uniform: "OP3" 
+          },
+          { 
+            id: "02.06", 
+            time: "14:30", 
+            title: "Deslocamento para o 2°BtlOpRib", 
+            desc: "Deslocamento tático. Participantes: Alte Esq Edgar, DN-01, DN-02, GNN-01, BNVC-01, CHN-04, DN-01.1 e DN-02.1.", 
+            loc: "Com4°DN", 
+            uniform: "OP3" 
+          },
+          { 
+            id: "02.07", 
+            time: "15:00", 
+            title: "Visita às instalações do 2°BtlOpRib", 
+            desc: "Inspeção geral no Batalhão de Operações Ribeirinhas. Participantes: Alte Esq Edgar, DN-01, DN-02, 2°BtlOpRib-01, DN-01.1 e DN-02.1.", 
+            loc: "2°BtlOpRib (Batalhão de Operações Ribeirinhas)", 
+            uniform: "OP3" 
+          }
+        ]
+      },
+      "2026-07-28": {
+        dateLabel: "28 Jul (Ter)",
+        events: [
+          { 
+            id: "03.01", 
+            time: "08:00", 
+            title: "Café da Manhã", 
+            desc: "Café institucional. Participantes: Alte Esq Edgar, DN-01, DN-02, DN-01.1 e DN-02.1.", 
+            loc: "Residência Funcional do Com4°DN", 
+            uniform: "Esporte Amazônico" 
+          },
+          { 
+            id: "03.05a", 
+            time: "11:50", 
+            title: "Recepção ao DGMM Alte Esq Betega", 
+            desc: "Chegada da autoridade e delegação oficial. Participantes: Alte Esq Edgar, DN-01, DN-02, DN-01.1 e DN-02.1.", 
+            loc: "Aeroporto Internacional de Belém", 
+            uniform: "OP3" 
+          },
+          { 
+            id: "03.05b", 
+            time: "12:00", 
+            endTime: "14:00", 
+            title: "Almoço", 
+            desc: "Almoço conjunto de recepção e estreitamento. Participantes: Alte Esq Betega, Alte Esq Edgar, DN-01, DN-02, DN-01.1 e DN-02.1.", 
+            loc: "Residência Funcional do Com4°DN", 
+            uniform: "5.5" 
+          },
+          { 
+            id: "03.08", 
+            time: "19:15", 
+            title: "Cerimônia de Incorporação do NASH \"Anna Nery\"", 
+            desc: "Solene cerimônia militar de incorporação oficial do Navio de Assistência Hospitalar. Participantes: DN-01, DN-02, DN-01.1 e DN-02.1.", 
+            loc: "Praça Pedro Teixeira", 
+            uniform: "5.3" 
+          }
+        ]
+      }
+    };
+
+    const logistics = {
+      vtrs: [
+        { id: 1, authority: "Alte Esq BETEGA", model: "TOYOTA COROLLA", plate: "RWY-6C87", driver: "2°SG-CN GUILHERME", tel: "" },
+        { id: 2, authority: "Alte Esq Edgar", model: "TOYOTA COROLLA", plate: "RWY-6C97", driver: "3°SG-MO PONTES", tel: "" },
+        { id: 3, authority: "V Alte BATISTA", model: "TOYOTA COROLLA", plate: "SZF-4C02", driver: "SO-MG COELHO", tel: "(21) 99777-7668" },
+        { id: 4, authority: "C Alte JOSÉ FÁBIO", model: "NISSAN SENTRA", plate: "RMY-6D47", driver: "1° SG-EL JHONATA", tel: "(91) 98239-3991" }
+      ],
+      lodging: [
+        { authority: "Alte Esq BETEGA", place: "RESIDÊNCIA DO COM4°DN", suite: "Designado pelo Comando", period: "26 a 29JUL", keeper: "3°SG-AR Diogo" },
+        { authority: "Alte Esq Edgar", place: "RESIDÊNCIA DO COM4°DN", suite: "Designado pelo Comando", period: "28 a 29JUL", keeper: "3°SG-AR LAERTE" }
+      ],
+      // Clean list representation without extensive text descriptions
+      uniforms: [
+        "Uniforme: 5.3",
+        "Uniforme: OP3",
+        "Traje: Esporte Amazônico",
+        "Uniforme: 5.5"
+      ],
+      contacts: [
+        { role: "Oficial de Serviço do Distrito", name: "SO COELHO", tel: "(21) 99777-7668" },
+        { role: "Central de Logística / Viaturas", name: "1º SG-EL JHONATA", tel: "(91) 98239-3991" },
+        { role: "Guarda do Quartel General", name: "Comando 4DN", tel: "(91) 3216-4000" }
+      ]
+    };
+  </script>
+
+  <!-- APPLICATION ENGINE -->
+  <script>
+    let currentSelectedDay = "2026-07-27"; // Default startup day (Seg, 27 Jul)
+
+    // Maps query helper
+    function getMapsLink(loc) {
+      const query = encodeURIComponent("Belém PA " + loc);
+      return `https://www.google.com/maps/search/?api=1&query=${query}`;
+    }
+
+    // Initialize application
+    window.onload = function() {
+      switchDay(currentSelectedDay);
+      setInterval(updateIndicator, 15000); // Check and position indicator every 15s
+    };
+
+    // Tab Management
+    function switchDay(dayStr) {
+      currentSelectedDay = dayStr;
+      const days = ["2026-07-26", "2026-07-27", "2026-07-28"];
+      
+      days.forEach(d => {
+        const tabBtn = document.getElementById(`tab-${d}`);
+        if (d === dayStr) {
+          tabBtn.className = "flex-1 py-2.5 px-1 rounded-xl font-extrabold text-xs tracking-wide bg-navy text-white shadow-md shadow-navy/20 transition-all duration-200 flex flex-col items-center justify-center min-h-[48px]";
+        } else {
+          tabBtn.className = "flex-1 py-2.5 px-1 rounded-xl font-bold text-xs tracking-wide text-slate-600 hover:text-slate-900 hover:bg-slate-300/40 transition-all duration-200 flex flex-col items-center justify-center min-h-[48px]";
+        }
+      });
+
+      renderTimeline();
+    }
+
+    // Render Timeline Layout
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      const emptyState = document.getElementById('empty-state');
+      container.innerHTML = '';
+      
+      const dayData = schedule[currentSelectedDay];
+      if (!dayData || dayData.events.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      dayData.events.forEach(event => {
+        const eventCard = document.createElement('div');
+        eventCard.className = "relative group transition-all duration-300";
+        eventCard.setAttribute('data-time', event.time);
+        eventCard.setAttribute('data-endtime', event.endTime || '');
+        eventCard.id = `event-card-${event.id}`;
+
+        const mapsUrl = getMapsLink(event.loc);
+        const locationMarkup = event.loc ? `
+          <a href="${mapsUrl}" target="_blank" class="mt-2 text-xs text-navy font-semibold hover:text-gold-dark flex items-center gap-1 transition w-fit min-h-[32px]">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-dark"></i>
+            <span>${event.loc}</span>
+          </a>
+        ` : '';
+
+        const uniformBadge = event.uniform ? `
+          <div class="text-[10px] uppercase font-extrabold tracking-wider bg-slate-100 border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg flex items-center gap-1 select-none">
+            <i data-lucide="shirt" class="w-3 h-3 text-slate-500"></i>
+            <span>${event.uniform}</span>
+          </div>
+        ` : '';
+
+        eventCard.innerHTML = `
+          <!-- Anchor bullet on timeline line -->
+          <span class="absolute -left-[31px] md:-left-[47px] top-1.5 flex items-center justify-center bg-slate-50 border-2 border-slate-300 rounded-full w-5.5 h-5.5 group-hover:border-navy transition duration-300 p-0.5">
+            <span class="w-2 h-2 bg-slate-400 rounded-full group-hover:bg-navy transition"></span>
+          </span>
+
+          <!-- Main details panel -->
+          <div class="bg-white rounded-xl border border-slate-200 hover:border-slate-300 p-4 transition duration-200 shadow-sm">
+            <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+              <span class="text-sm font-black tracking-wider text-navy font-mono flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5 opacity-60"></i>
+                <span>${event.time}</span>
+                ${event.endTime ? `<span class="text-slate-400 text-[11px] font-normal">às ${event.endTime}</span>` : ''}
+              </span>
+              ${uniformBadge}
+            </div>
+
+            <h3 class="font-bold text-sm text-slate-900 leading-snug uppercase">${event.title}</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${event.desc}</p>
+            ${locationMarkup}
+          </div>
+        `;
+        container.appendChild(eventCard);
+      });
+
+      lucide.createIcons();
+      updateIndicator();
+    }
+
+    // Live Indicator Position Logic
+    function updateIndicator() {
+      const oldIndicator = document.getElementById('live-time-indicator');
+      if (oldIndicator) oldIndicator.remove();
+      
+      const liveBanner = document.getElementById('live-banner');
+      liveBanner.classList.add('hidden');
+
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const currentMonth = String(now.getMonth() + 1).padStart(2, '0');
+      const currentDay = String(now.getDate()).padStart(2, '0');
+      
+      const currentDateString = `${currentYear}-${currentMonth}-${currentDay}`;
+      const currentHour = now.getHours();
+      const currentMin = now.getMinutes();
+      const totalMinutesNow = (currentHour * 60) + currentMin;
+
+      if (currentSelectedDay === currentDateString) {
+        liveBanner.classList.remove('hidden');
+        document.getElementById('live-time-display').innerText = `${padTime(currentHour)}:${padTime(currentMin)}`;
+
+        const container = document.getElementById('timeline-container');
+        const cards = Array.from(container.children);
+        let targetCard = null;
+
+        for (let i = 0; i < cards.length; i++) {
+          const card = cards[i];
+          const timeStr = card.getAttribute('data-time');
+          const endTimeStr = card.getAttribute('data-endtime');
+          if (!timeStr) continue;
+
+          const [h, m] = timeStr.split(':').map(Number);
+          const minutesStart = (h * 60) + m;
+          
+          let minutesEnd = minutesStart + 40; 
+          if (endTimeStr) {
+            const [eh, em] = endTimeStr.split(':').map(Number);
+            minutesEnd = (eh * 60) + em;
+          }
+
+          if (totalMinutesNow >= minutesStart && totalMinutesNow <= minutesEnd) {
+            targetCard = card;
+            break;
+          } else if (totalMinutesNow < minutesStart) {
+            targetCard = card;
+            break;
+          }
+        }
+
+        if (!targetCard && cards.length > 0) {
+          targetCard = cards[cards.length - 1];
+        }
+
+        if (targetCard) {
+          const indicator = document.createElement('div');
+          indicator.id = "live-time-indicator";
+          indicator.className = "absolute left-0 right-0 z-10 -mt-2.5 flex items-center pointer-events-none";
+          indicator.innerHTML = `
+            <div class="relative w-full flex items-center">
+              <span class="absolute -left-[35px] md:-left-[51px] flex items-center justify-center">
+                <span class="w-3.5 h-3.5 bg-red-500 rounded-full animate-ping absolute"></span>
+                <span class="w-3 h-3 bg-red-600 rounded-full border-2 border-white relative"></span>
+              </span>
+              <div class="h-0.5 bg-gradient-to-r from-red-500 to-transparent w-full pulse-indicator relative flex items-center">
+                <span class="absolute left-4 bg-red-600 text-[9px] text-white font-extrabold uppercase tracking-widest px-2 py-0.5 rounded shadow-sm">
+                  AGORA (${padTime(currentHour)}:${padTime(currentMin)})
+                </span>
+              </div>
+            </div>
+          `;
+          targetCard.parentNode.insertBefore(indicator, targetCard);
+        }
+      }
+    }
+
+    function padTime(v) {
+      return String(v).padStart(2, '0');
+    }
+
+    // Modal Operations (Open/Close System)
+    function openModal(type) {
+      const overlay = document.getElementById('modal-overlay');
+      const sheet = document.getElementById('modal-sheet');
+      const title = document.getElementById('modal-title');
+      const subtitle = document.getElementById('modal-subtitle');
+      const content = document.getElementById('modal-content');
+      const icon = document.getElementById('modal-icon-container');
+
+      if (type === 'autoridades') {
+        icon.innerHTML = `<i data-lucide="shield" class="w-5 h-5"></i>`;
+        title.innerText = "Autoridades em Visita";
+        subtitle.innerText = "Comitivas Oficiais e Representantes";
+        content.innerHTML = `
+          <div class="space-y-3">
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <span class="text-[9px] font-extrabold text-navy uppercase tracking-wider">Diretor Geral de Material de Marinha</span>
+              <p class="text-sm font-bold text-slate-900 mt-0.5">Alte Esq EDGAR</p>
+              <p class="text-[11px] text-slate-500">Membro da comitiva oficial em visita local.</p>
+            </div>
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <span class="text-[9px] font-extrabold text-navy uppercase tracking-wider">Diretoria de Engenharia da Marinha</span>
+              <p class="text-sm font-bold text-slate-900 mt-0.5">Alte Esq BETEGA</p>
+              <p class="text-[11px] text-slate-500">Membro da delegação de inspeção da incorporação.</p>
+            </div>
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <span class="text-[9px] font-extrabold text-navy uppercase tracking-wider">Assessoria & Outros Participantes</span>
+              <p class="text-[11px] text-slate-700 leading-relaxed mt-1">
+                • <b>DN-01</b> (Comandante do 4º Distrito Naval)<br>
+                • <b>DN-02</b> (Chefe do Estado-Maior)<br>
+                • <b>VA (RM1) Lima Filho</b> e assessores.
+              </p>
+            </div>
+          </div>
+        `;
+      } 
+      else if (type === 'viaturas') {
+        icon.innerHTML = `<i data-lucide="car" class="w-5 h-5"></i>`;
+        title.innerText = "Controle de Viaturas";
+        subtitle.innerText = "Veículos e Condutores Designados";
+        
+        let rows = logistics.vtrs.map(vtr => {
+          let callBtn = vtr.tel ? `
+            <a href="tel:${vtr.tel.replace(/\D/g, '')}" class="p-2.5 bg-white border border-slate-200 text-navy hover:bg-slate-50 rounded-xl flex items-center justify-center transition min-w-[44px] min-h-[44px]" title="Ligar">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>` : '';
+          
+          let waBtn = vtr.tel ? `
+            <a href="https://wa.me/55${vtr.tel.replace(/\D/g, '')}" target="_blank" class="p-2.5 bg-emerald-50 text-emerald-700 border border-emerald-100 hover:bg-emerald-100 rounded-xl flex items-center justify-center transition min-w-[44px] min-h-[44px]" title="Whatsapp">
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+            </a>` : '';
+
+          return `
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-navy uppercase">Viatura 0${vtr.id}</span>
+                <span class="text-xs bg-white px-2 py-0.5 rounded border border-slate-200 font-mono font-bold text-slate-800">${vtr.plate}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-900">${vtr.authority}</p>
+              <div class="grid grid-cols-2 gap-1 text-[11px] text-slate-500">
+                <span><b>Modelo:</b> ${vtr.model}</span>
+                <span><b>Motorista:</b> ${vtr.driver}</span>
+              </div>
+              ${vtr.tel ? `
+                <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
+                  <span class="text-[11px] font-mono font-semibold text-slate-600">${vtr.tel}</span>
+                  <div class="flex gap-1.5">${callBtn}${waBtn}</div>
+                </div>
+              ` : '<div class="text-[10px] text-slate-400 italic pt-1">Sem telefone cadastrado</div>'}
+            </div>
+          `;
+        }).join('');
+
+        content.innerHTML = `<div class="space-y-3.5">${rows}</div>`;
+      } 
+      else if (type === 'hospedagem') {
+        icon.innerHTML = `<i data-lucide="hotel" class="w-5 h-5"></i>`;
+        title.innerText = "Controle de Hospedagem";
+        subtitle.innerText = "Alojamento de Autoridades e Equipes";
+        
+        let lodgeList = logistics.lodging.map(item => `
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+            <span class="text-[9px] font-extrabold text-navy uppercase tracking-wider">Hóspede</span>
+            <p class="text-sm font-bold text-slate-950">${item.authority}</p>
+            <div class="p-2.5 bg-white border border-slate-200 rounded-lg text-xs space-y-1 text-slate-600">
+              <p><b>Local:</b> ${item.place}</p>
+              <p><b>Aposento:</b> ${item.suite}</p>
+              <p><b>Período:</b> ${item.period}</p>
+              <p><b>Despenseiro:</b> ${item.keeper}</p>
+            </div>
+          </div>
+        `).join('');
+
+        content.innerHTML = `<div class="space-y-3.5">${lodgeList}</div>`;
+      } 
+      else if (type === 'uniformes') {
+        icon.innerHTML = `<i data-lucide="shirt" class="w-5 h-5"></i>`;
+        title.innerText = "Uniformes Solicitados";
+        subtitle.innerText = "Relação para a Visita Oficial";
+        
+        let list = logistics.uniforms.map(uni => `
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+            <span class="text-xs font-bold text-slate-900">${uni}</span>
+            <span class="bg-navy/5 text-navy border border-navy/10 px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase">Exigido</span>
+          </div>
+        `).join('');
+        
+        content.innerHTML = `<div class="space-y-2">${list}</div>`;
+      } 
+      else if (type === 'contatos') {
+        icon.innerHTML = `<i data-lucide="phone-call" class="w-5 h-5"></i>`;
+        title.innerText = "Contatos Oficiais";
+        subtitle.innerText = "Comunicação e Apoio Direto";
+        
+        let contList = logistics.contacts.map(c => {
+          let callBtn = `
+            <a href="tel:${c.tel.replace(/\D/g, '')}" class="p-2.5 bg-white border border-slate-200 text-navy hover:bg-slate-50 rounded-xl flex items-center justify-center transition min-w-[44px] min-h-[44px]">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>`;
+          
+          let waBtn = `
+            <a href="https://wa.me/55${c.tel.replace(/\D/g, '')}" target="_blank" class="p-2.5 bg-emerald-50 text-emerald-700 border border-emerald-100 hover:bg-emerald-100 rounded-xl flex items-center justify-center transition min-w-[44px] min-h-[44px]">
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+            </a>`;
+
+          return `
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[9px] font-extrabold text-navy uppercase tracking-wider">${c.role}</p>
+                <p class="text-xs font-bold text-slate-900 mt-0.5">${c.name}</p>
+                <p class="text-[11px] text-slate-500 font-mono mt-0.5">${c.tel}</p>
+              </div>
+              <div class="flex gap-1.5 flex-none">${callBtn}${waBtn}</div>
+            </div>
+          `;
+        }).join('');
+
+        content.innerHTML = `<div class="space-y-3">${contList}</div>`;
+      }
+
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      sheet.classList.remove('translate-y-full', 'md:scale-95');
+      sheet.classList.add('translate-y-0', 'md:scale-100');
+      
+      lucide.createIcons();
+    }
+
+    function closeAllModals() {
+      const overlay = document.getElementById('modal-overlay');
+      const sheet = document.getElementById('modal-sheet');
+
+      sheet.classList.add('translate-y-full', 'md:scale-95');
+      sheet.classList.remove('translate-y-0', 'md:scale-100');
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+    }
+  </script>
+
+</body>
+</html>
